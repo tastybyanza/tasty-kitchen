@@ -3,542 +3,283 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tasty Kitchen | ذائقوں کا پاکستان</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap" rel="stylesheet">
-
+<title>Tasty Kitchen | پاکستانی ذائقے</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
- --green:#173d2a;
- --dark:#10291d;
- --gold:#e6b85c;
- --cream:#fff8e9;
- --brown:#8a492d;
- --text:#344337;
-}
-*{margin:0;padding:0;box-sizing:border-box}
+:root{--forest:#073b27;--green:#145b39;--gold:#e4b84f;--cream:#fff9e9;--ink:#24352a}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Poppins,sans-serif;background:var(--cream);color:var(--text)}
-.urdu{font-family:"Noto Nastaliq Urdu",serif;direction:rtl;line-height:2.4}
-
-/* NAVIGATION */
-header{
- background:#102d20;color:white;
- padding:17px 6%;display:flex;
- justify-content:space-between;align-items:center;
- position:sticky;top:0;z-index:100;
- border-bottom:3px solid var(--gold);
+body{font-family:Poppins,Arial,sans-serif;background:var(--cream);color:var(--ink)}
+.topbar{height:76px;background:linear-gradient(100deg,#052e20,#0b4a2d);display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:50;border-bottom:2px solid #cda63e}
+.brand{font:800 28px "Playfair Display",serif;color:#f4d47f;text-decoration:none}
+.navlinks{display:flex;gap:26px}
+.navlinks a{color:white;text-decoration:none;font-size:14px;font-weight:600}
+.menu-btn{display:none;background:transparent;color:white;border:1px solid #ffffff66;padding:8px;border-radius:8px;font-size:20px}
+.hero{min-height:570px;display:grid;place-items:center;text-align:center;padding:55px 20px;color:white;background:radial-gradient(circle at 15% 20%,#d5ad4330 0 2px,transparent 3px),linear-gradient(135deg,#052f20,#145b39 55%,#315b35);background-size:34px 34px,auto}
+.hero-inner{width:min(900px,100%);padding:42px 28px;border:1px solid #ffffff70;border-radius:24px;background:#03301b99;box-shadow:0 18px 55px #001b1040}
+.hero-kicker{color:#f6d77e;font-size:13px;font-weight:700;letter-spacing:2px;margin-bottom:14px}
+.hero h1{font-size:clamp(34px,6vw,66px);line-height:1.2}
+.hero-urdu{font:600 30px/2 "Noto Nastaliq Urdu";color:#ffe5a0}
+.hero h2{font:700 clamp(25px,4vw,42px) "Playfair Display";color:#ffdc7b;margin:12px 0}
+.hero p{max-width:720px;margin:12px auto;line-height:1.9;font-size:14px}
+.urdu-copy{font:16px/2.2 "Noto Nastaliq Urdu";direction:rtl}
+.gold-btn{display:inline-block;margin-top:20px;padding:13px 26px;border-radius:30px;background:linear-gradient(135deg,#f6d77d,#d9a52f);color:#173c25;text-decoration:none;font-weight:800}
+.section{padding:65px 5%}
+.heading{text-align:center;margin:0 auto 30px;max-width:850px}
+.eyebrow{color:#a57a22;font-size:12px;letter-spacing:3px;font-weight:800}
+.heading h2{font:700 clamp(30px,4.5vw,43px) "Playfair Display";color:var(--forest);margin:10px 0}
+.urdu-heading{font:600 23px/2 "Noto Nastaliq Urdu";color:var(--green);direction:rtl}
+.heading p{color:#68766b;line-height:1.8;font-size:14px}
+.recipes-section{background:linear-gradient(#fffaf0,#f8f2df)}
+.controls{max-width:1000px;margin:0 auto 34px;text-align:center}
+.search-wrap{max-width:560px;margin:0 auto 20px}
+.search-wrap input{width:100%;border:1px solid #d9cfb4;background:white;border-radius:30px;padding:14px 20px;font:14px Poppins;outline:none}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+.filter-btn{border:1px solid #477b58;color:#245b39;background:#fffdf6;padding:9px 15px;border-radius:24px;font:600 12px Poppins;cursor:pointer}
+.filter-btn.active,.filter-btn:hover{background:var(--green);color:white}
+.count-line{color:#7b806e;font-size:12px;margin-top:17px}
+.recipe-grid{max-width:1300px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.recipe-card{background:white;border:1px solid #ece4d1;border-radius:17px;overflow:hidden;box-shadow:0 6px 20px #29452b12;transition:.25s;display:flex;flex-direction:column}
+.recipe-card:hover{transform:translateY(-5px);box-shadow:0 12px 32px #12372120}
+.photo-box{height:205px;background:linear-gradient(135deg,#e7eddb,#d7e3cd);position:relative;overflow:hidden}
+.photo-box img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-fallback{height:100%;display:none;place-items:center;text-align:center;padding:15px;color:#45644b;font-weight:600}
+.region-tag{position:absolute;left:12px;bottom:12px;background:#073b27ee;color:white;padding:6px 11px;border-radius:20px;font-size:10px}
+.card-body{padding:17px;display:flex;flex-direction:column;flex:1}
+.card-body h3{font:700 19px "Playfair Display";color:#174a30}
+.card-urdu{font:500 18px/2 "Noto Nastaliq Urdu";color:#a17622;direction:rtl}
+.card-body p{font-size:12px;line-height:1.75;color:#69766b}
+.urdu-desc{font:13px/2 "Noto Nastaliq Urdu";direction:rtl;color:#748075;margin-top:5px}
+.recipe-toggle{margin-top:15px;border:0;border-radius:8px;background:linear-gradient(100deg,#0d5032,#237548);color:white;padding:11px;font:600 12px Poppins;cursor:pointer}
+.recipe-details{display:none;margin-top:15px;padding-top:12px;border-top:1px solid #eee5d2}
+.recipe-details.open{display:block}
+.recipe-details h4{font:700 13px Poppins;color:#155234;margin:10px 0 5px}
+.recipe-details .urdu-sub{font:15px/2 "Noto Nastaliq Urdu";color:#9a7128;direction:rtl}
+.recipe-details ul,.recipe-details ol{padding-left:19px;color:#58675b;font-size:12px;line-height:1.9}
+.recipe-details .urdu-list{padding-right:18px;padding-left:0;direction:rtl;text-align:right;font:13px/2 "Noto Nastaliq Urdu"}
+.no-results{grid-column:1/-1;text-align:center;padding:45px;background:white;border-radius:16px}
+footer{background:linear-gradient(120deg,#052f20,#0b4b2e);color:white;text-align:center;padding:38px 20px;border-top:5px solid #d5ad43}
+.footer-brand{font:700 34px "Playfair Display";color:#f4d47f}
+footer p{font-size:12px;color:#e1eadf;line-height:1.9;margin-top:8px}
+footer .urdu-copy{color:#f5e7bd}
+@media(max-width:1050px){.recipe-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){
+.topbar{height:66px;padding:0 5%}.menu-btn{display:block}
+.navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:#073b27;padding:18px 5%;flex-direction:column}
+.navlinks.show{display:flex}.hero{min-height:530px;padding:35px 14px}
+.hero-inner{padding:28px 16px}.section{padding:50px 4%}
+.recipe-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.photo-box{height:155px}.card-body{padding:13px}.card-body h3{font-size:16px}
+.card-urdu{font-size:16px}.card-body p{font-size:11px}
+.filter-btn{padding:8px 11px;font-size:11px}
 }
-.logo{font:800 27px "Playfair Display";color:var(--gold)}
-nav{display:flex;gap:25px}
-nav a{color:white;text-decoration:none;font-size:13px}
-nav a:hover{color:var(--gold)}
-.menu{display:none;background:none;border:0;color:white;font-size:25px}
-
-/* VILLAGE HERO */
-.hero{
- min-height:680px;
- position:relative;
- display:flex;align-items:center;justify-content:center;
- text-align:center;padding:60px 18px;
- color:white;
- background:
- linear-gradient(#102d2080,#102d2085),
- url("https://commons.wikimedia.org/wiki/Special:FilePath/Sadwal_kalan1.JPG")
- center/cover no-repeat;
-}
-.hero-content{
- max-width:950px;padding:45px 25px;
- border:1px solid #f5d58b;
- background:#173d2ac9;
- border-radius:22px;
- box-shadow:0 15px 50px #0006;
-}
-.tagline{color:#f6d58a;letter-spacing:3px;font-size:12px;font-weight:bold}
-.hero h1{
- font:800 clamp(36px,7vw,75px)/1.15 "Playfair Display";
- margin:20px 0 10px;
-}
-.hero h2{
- font:700 clamp(23px,4vw,36px) "Playfair Display";
- color:#f4d58a;margin:15px 0;
-}
-.hero p{line-height:1.9;margin:12px auto;max-width:700px}
-.hero .urdu{color:#ffe4ad;font-size:19px}
-.btn{
- display:inline-block;padding:14px 27px;
- background:linear-gradient(120deg,#f4d48b,#dca63f);
- color:#183b27;text-decoration:none;
- border-radius:30px;font-weight:800;margin-top:20px;
-}
-
-/* PITCHER DISPLAY */
-.village-decoration{
- padding:48px 5%;background:#e9dfc8;
- text-align:center;
- border-bottom:5px solid #b98a4d;
-}
-.village-decoration h2{
- font:700 34px "Playfair Display";color:var(--green);
-}
-.village-decoration .urdu{font-size:20px;color:#80512f}
-.pitchers{
- display:flex;justify-content:center;align-items:end;
- gap:35px;flex-wrap:wrap;margin:30px auto 10px;
-}
-.pitcher{
- width:100px;height:145px;
- background:linear-gradient(100deg,#a64d2d,#d18b51,#8d3c26);
- border-radius:40% 40% 35% 35%;
- position:relative;
- box-shadow:inset -12px -5px 15px #54251266,5px 12px 18px #5a351f44;
-}
-.pitcher:before{
- content:"";position:absolute;width:42px;height:25px;
- background:#ad6841;top:-14px;left:29px;
- border-radius:7px 7px 3px 3px;
- border:5px solid #8d452b;
-}
-.pitcher:after{
- content:"";position:absolute;width:65px;height:12px;
- border:4px solid #e5b875;border-radius:50%;
- top:58px;left:17px;
-}
-.pitcher.small{transform:scale(.75);transform-origin:bottom}
-.pitcher.tall{height:180px;width:120px}
-.pitcher.tall:before{left:39px;width:42px}
-
-/* FOOD SECTION */
-.section{padding:70px 5%}
-.heading{text-align:center;margin:0 auto 38px;max-width:850px}
-.heading small{color:#a77a32;font-weight:800;letter-spacing:3px}
-.heading h2{
- font:800 clamp(29px,5vw,45px) "Playfair Display";
- color:var(--green);margin:12px 0;
-}
-.heading .urdu{font-size:21px;color:#95622d}
-.heading p{line-height:1.9;font-size:14px;margin-top:10px}
-.recipes{background:#fff9ed}
-.search{
- display:block;width:min(550px,100%);
- margin:0 auto 25px;padding:15px 22px;
- border:2px solid #d9c49a;border-radius:35px;
- background:white;font:14px Poppins;outline:none;
-}
-.filters{
- display:flex;justify-content:center;flex-wrap:wrap;gap:9px;
- margin-bottom:35px;
-}
-.filters button{
- border:1px solid #38664a;padding:10px 17px;
- border-radius:25px;background:white;color:#28543a;
- cursor:pointer;font:600 12px Poppins;
-}
-.filters button.active,.filters button:hover{
- background:#173d2a;color:white;
-}
-.grid{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:24px;max-width:1250px;margin:auto;
-}
-.card{
- background:white;border-radius:17px;overflow:hidden;
- border:1px solid #e9ddc6;
- box-shadow:0 7px 22px #3c38201c;
- transition:.3s;
-}
-.card:hover{transform:translateY(-7px)}
-.food-photo{
- width:100%;height:220px;object-fit:cover;
- background:#e6dcc6;
-}
-.card-body{padding:19px}
-.region{
- display:inline-block;background:#e9f0e3;
- color:#28543a;padding:5px 12px;
- border-radius:20px;font-size:10px;font-weight:bold;
-}
-.card h3{
- font:700 23px "Playfair Display";
- color:#17452d;margin-top:12px;
-}
-.card .urdu{
- color:#a46b2c;font-size:18px;margin:5px 0;
-}
-.card p{font-size:12px;line-height:1.8}
-.card .urdu-desc{font-size:13px;color:#747267}
-.recipe{
- width:100%;padding:12px;margin-top:15px;
- border:0;border-radius:8px;
- background:#17452d;color:white;
- font:600 13px Poppins;cursor:pointer;
-}
-.recipe:hover{background:#b17b32}
-.details{
- display:none;padding-top:15px;margin-top:15px;
- border-top:1px solid #e8ddc7;
-}
-.details.open{display:block}
-.details h4{color:#28543a;margin:10px 0 5px;font-size:13px}
-.details ul,.details ol{
- padding-left:20px;font-size:12px;line-height:2;
-}
-.details .urdu{font-size:14px;text-align:right;padding:5px 0}
-.details .urdu-list{padding-right:20px;padding-left:0;text-align:right}
-
-/* CULTURE */
-.culture{
- background:linear-gradient(120deg,#173d2a,#315d3c);
- color:white;text-align:center;
-}
-.culture h2{
- font:800 clamp(30px,5vw,45px) "Playfair Display";
- color:#f4d58a;
-}
-.culture .urdu{font-size:21px;color:#ffe4ad;margin:12px}
-.culture p{max-width:850px;margin:15px auto;line-height:2;font-size:14px}
-.culture-boxes{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:18px;max-width:950px;margin:35px auto;
-}
-.culture-box{
- padding:25px 15px;background:#ffffff15;
- border:1px solid #e6c77b;border-radius:15px;
-}
-.culture-box span{font-size:35px}
-.culture-box h3{font:700 17px "Playfair Display";margin:10px}
-.culture-box .urdu{font-size:16px}
-
-/* FOOTER */
-footer{
- text-align:center;padding:45px 20px;
- background:#10291d;color:white;
- border-top:5px solid var(--gold);
-}
-footer h2{font:800 35px "Playfair Display";color:var(--gold)}
-footer p{font-size:12px;margin:10px}
-footer .urdu{font-size:16px;color:#f5d89b}
-footer a{color:#f5d89b;text-decoration:none;margin:10px}
-
-/* MOBILE */
-@media(max-width:800px){
- .grid{grid-template-columns:repeat(2,1fr);gap:13px}
- .food-photo{height:160px}
- .card-body{padding:12px}
- .card h3{font-size:17px}
- .card .urdu{font-size:16px}
- .culture-boxes{grid-template-columns:1fr}
-}
-@media(max-width:550px){
- header{padding:14px 5%}
- .menu{display:block}
- nav{
- display:none;position:absolute;top:62px;left:0;width:100%;
- background:#102d20;padding:22px;flex-direction:column;
- }
- nav.show{display:flex}
- .hero{min-height:570px}
- .hero-content{padding:32px 16px}
- .section{padding:50px 4%}
- .grid{grid-template-columns:1fr 1fr}
- .food-photo{height:135px}
- .card-body p{font-size:11px}
- .filters{gap:6px}
- .filters button{padding:8px 10px;font-size:10px}
- .pitchers{gap:8px}
-}
-@media(max-width:370px){
- .grid{grid-template-columns:1fr}
- .food-photo{height:210px}
-}
+@media(max-width:390px){.recipe-grid{grid-template-columns:1fr}.photo-box{height:210px}}
 </style>
 </head>
-
 <body>
 
-<header>
-<div class="logo">🍃 Tasty Kitchen</div>
-<button class="menu" onclick="document.querySelector('nav').classList.toggle('show')">☰</button>
-<nav>
+<header class="topbar">
+<a class="brand" href="#home">🍃 Tasty Kitchen</a>
+<button class="menu-btn" id="menuBtn">☰</button>
+<nav class="navlinks" id="navLinks">
 <a href="#home">Home | ہوم</a>
-<a href="#village">Our Village | ہمارا گاؤں</a>
-<a href="#recipes">Recipes | پکوان</a>
-<a href="#culture">Culture | ثقافت</a>
+<a href="#recipes">Recipes | تراکیب</a>
 </nav>
 </header>
 
-<!-- HERO -->
 <section class="hero" id="home">
-<div class="hero-content">
-<div class="tagline">WELCOME TO THE LAND OF TRADITIONS</div>
+<div class="hero-inner">
+<div class="hero-kicker">A Celebration of Pakistani Heritage • پاکستانی ثقافت کا جشن</div>
 <h1>PROUD TO BE A PAKISTANI 🇵🇰</h1>
-<div class="urdu">پاکستانی ہونے پر فخر ہے</div>
+<div class="hero-urdu">پاکستانی ہونے پر فخر ہے</div>
 <h2>Proud of Our Rich Culture</h2>
-<p>From the beautiful villages of Punjab to the breathtaking valleys of Pakistan, our food, traditions and hospitality tell a beautiful story.</p>
-<p class="urdu">پنجاب کے خوبصورت دیہات سے لے کر پاکستان کی حسین وادیوں تک، ہماری ثقافت، روایات اور کھانے ہماری پہچان ہیں۔</p>
-<a href="#recipes" class="btn">EXPLORE OUR FOOD | پاکستانی کھانے دیکھیں ↓</a>
+<p>From the golden mustard fields of Punjab to the beautiful valleys of Pakistan, every region has its own taste, traditions and stories.</p>
+<p class="urdu-copy">پنجاب کے سنہری سرسوں کے کھیتوں سے لے کر پاکستان کی خوبصورت وادیوں تک، ہر علاقے کے اپنے ذائقے، روایات اور کہانیاں ہیں۔</p>
+<a class="gold-btn" href="#recipes">Explore Pakistani Recipes | پاکستانی پکوان دیکھیں ↓</a>
 </div>
 </section>
 
-<!-- PUNJABI VILLAGE -->
-<section class="village-decoration" id="village">
-<h2>Beautiful Village Traditions 🌾</h2>
-<div class="urdu">پنجاب کے دیہات کی خوبصورت روایات</div>
-<p>Where मिट्टी کے برتن, fresh food and warm hospitality make every home special.</p>
-<div class="pitchers">
-<div class="pitcher small"></div>
-<div class="pitcher tall"></div>
-<div class="pitcher"></div>
-<div class="pitcher small"></div>
-</div>
-<p><b>Traditional Mitti Ke Ghare | روایتی مٹی کے گھڑے</b></p>
-</section>
-
-<!-- RECIPES -->
-<section class="section recipes" id="recipes">
+<section class="section recipes-section" id="recipes">
 <div class="heading">
-<small>OUR TRADITIONAL FOOD</small>
-<h2>A Taste of Pakistan</h2>
-<div class="urdu">پاکستان کے روایتی ذائقے</div>
-<p>Discover 15 delicious traditional dishes from the regions of Pakistan.</p>
-<p class="urdu">پاکستان کے مختلف علاقوں کے 15 مشہور اور مزیدار روایتی پکوان دریافت کریں۔</p>
+<div class="eyebrow">Traditional Food • روایتی کھانے</div>
+<h2>Taste the Flavours of Pakistan</h2>
+<div class="urdu-heading">پاکستان کے ذائقوں کا لطف اٹھائیں</div>
+<p>Discover 15 traditional dishes from the beautiful regions of Pakistan.</p>
+<p class="urdu-copy">پاکستان کے خوبصورت علاقوں کے 15 روایتی پکوان دریافت کریں۔</p>
 </div>
 
-<input class="search" id="search" placeholder="🔎 Search recipes | کھانے تلاش کریں">
-
-<div class="filters" id="filters">
-<button class="active" data-region="All">All | تمام</button>
-<button data-region="Punjab">Punjab | پنجاب</button>
-<button data-region="Sindh">Sindh | سندھ</button>
-<button data-region="KPK">KPK | خیبر پختونخوا</button>
-<button data-region="Balochistan">Balochistan | بلوچستان</button>
-<button data-region="Kashmir">Kashmir | کشمیر</button>
-<button data-region="Gilgit-Baltistan">Gilgit | گلگت</button>
+<div class="controls">
+<div class="search-wrap"><input id="searchInput" type="search" placeholder="Search food / کھانا تلاش کریں..."></div>
+<div class="filters">
+<button class="filter-btn active" data-region="All">All Foods | تمام</button>
+<button class="filter-btn" data-region="Punjab">Punjab | پنجاب</button>
+<button class="filter-btn" data-region="Sindh">Sindh | سندھ</button>
+<button class="filter-btn" data-region="KPK">KPK | خیبر پختونخوا</button>
+<button class="filter-btn" data-region="Balochistan">Balochistan | بلوچستان</button>
+<button class="filter-btn" data-region="Kashmir">Kashmir | کشمیر</button>
+<button class="filter-btn" data-region="Gilgit-Baltistan">Gilgit-Baltistan | گلگت بلتستان</button>
 </div>
-
-<div class="grid" id="grid"></div>
-</section>
-
-<!-- CULTURE -->
-<section class="section culture" id="culture">
-<h2>Our Food, Our Identity 🇵🇰</h2>
-<div class="urdu">ہمارا کھانا، ہماری پہچان</div>
-<p>Pakistani culture is a beautiful combination of traditions, languages, hospitality, colourful dresses and delicious food. Every region has its own special identity.</p>
-<p class="urdu">پاکستانی ثقافت روایات، زبانوں، مہمان نوازی، خوبصورت لباس اور مزیدار کھانوں کا حسین امتزاج ہے۔ ہر علاقے کی اپنی ایک منفرد پہچان ہے۔</p>
-
-<div class="culture-boxes">
-<div class="culture-box">
-<span>🏺</span>
-<h3>Village Traditions</h3>
-<div class="urdu">دیہاتی روایات</div>
+<div class="count-line" id="countLine">15 traditional recipes</div>
 </div>
-<div class="culture-box">
-<span>🍲</span>
-<h3>Traditional Food</h3>
-<div class="urdu">روایتی کھانے</div>
-</div>
-<div class="culture-box">
-<span>❤️</span>
-<h3>Pakistani Hospitality</h3>
-<div class="urdu">پاکستانی مہمان نوازی</div>
-</div>
-</div>
+<div class="recipe-grid" id="recipeGrid"></div>
 </section>
 
 <footer>
-<h2>Tasty Kitchen 🍃</h2>
-<p>Celebrating the Traditional Taste of Pakistan</p>
-<div class="urdu">پاکستان کے روایتی ذائقوں کا جشن</div>
-<p>Made with love for Pakistan 🇵🇰</p>
+<div class="footer-brand">Tasty Kitchen 🍃</div>
+<p>Celebrating the Traditional Taste of Pakistan 🇵🇰</p>
+<p class="urdu-copy">پاکستان کے روایتی ذائقوں کا جشن</p>
+<p>Made with love for Pakistan ♥</p>
 <p>© 2026 Tasty Kitchen | All Rights Reserved</p>
-<a href="#home">Home</a>
-<a href="#recipes">Recipes</a>
-<a href="#culture">Culture</a>
 </footer>
 
 <script>
 const recipes=[
 {
-n:"Sarson Ka Saag",u:"سرسوں کا ساگ",r:"Punjab",
-d:"A traditional Punjabi winter dish made with mustard greens.",
-du:"سرسوں کے پتوں سے تیار ہونے والا پنجاب کا روایتی سردیوں کا پکوان۔",
-q:"Sarson ka saag food",
-i:["Mustard greens","Spinach","Ginger","Garlic","Corn flour","Butter"],
-iu:["سرسوں کے پتے","پالک","ادرک","لہسن","مکئی کا آٹا","مکھن"],
-m:["Wash and chop the greens.","Cook with ginger and garlic.","Mash the cooked vegetables.","Add corn flour and cook until thick.","Serve with makki ki roti."],
-mu:["سبزیاں دھو کر کاٹ لیں۔","ادرک اور لہسن کے ساتھ پکائیں۔","پکی ہوئی سبزیوں کو گھوٹ لیں۔","مکئی کا آٹا ڈال کر گاڑھا کریں۔","مکئی کی روٹی کے ساتھ پیش کریں۔"]
+name:"Sarson Ka Saag",urdu:"سرسوں کا ساگ",region:"Punjab",
+desc:"A traditional Punjabi winter dish made with mustard greens.",
+udesc:"سرسوں کے پتوں سے تیار ہونے والا پنجاب کا روایتی سردیوں کا پکوان۔",
+ingredients:["Mustard greens","Spinach","Ginger and garlic","Green chillies","Corn flour","Butter"],
+iu:["سرسوں کے پتے","پالک","ادرک اور لہسن","ہری مرچیں","مکئی کا آٹا","مکھن"],
+method:["Wash and chop the leafy vegetables.","Cook with ginger, garlic and chillies until soft.","Mash the cooked greens.","Add corn flour and cook until thick.","Serve with butter and makki ki roti."],
+mu:["سبز پتوں والی سبزیاں دھو کر کاٹ لیں۔","ادرک، لہسن اور ہری مرچوں کے ساتھ نرم ہونے تک پکائیں۔","پکی ہوئی سبزیوں کو گھوٹ لیں۔","مکئی کا آٹا شامل کرکے گاڑھا ہونے تک پکائیں۔","مکھن اور مکئی کی روٹی کے ساتھ پیش کریں۔"]
 },
 {
-n:"Makki Ki Roti",u:"مکئی کی روٹی",r:"Punjab",
-d:"Traditional corn flatbread served with saag and butter.",
-du:"مکئی کے آٹے سے بننے والی روایتی روٹی۔",
-q:"Makki di roti",
-i:["Corn flour","Water","Salt","Butter"],
-iu:["مکئی کا آٹا","پانی","نمک","مکھن"],
-m:["Mix flour and salt.","Add water and knead.","Shape into round breads.","Cook on a hot tawa.","Serve with butter."],
-mu:["آٹے میں نمک ملائیں۔","پانی ڈال کر گوندھیں۔","گول روٹی بنائیں۔","گرم توے پر پکائیں۔","مکھن کے ساتھ پیش کریں۔"]
+name:"Makki Ki Roti",urdu:"مکئی کی روٹی",region:"Punjab",
+desc:"Traditional cornmeal flatbread, best enjoyed with saag.",
+udesc:"مکئی کے آٹے سے بنائی جانے والی روایتی روٹی۔",
+ingredients:["Corn flour","Warm water","Salt","Butter or ghee"],
+iu:["مکئی کا آٹا","نیم گرم پانی","نمک","مکھن یا گھی"],
+method:["Mix corn flour and salt.","Add warm water and knead.","Shape into flat round breads.","Cook on a hot tawa on both sides.","Serve with butter and saag."],
+mu:["مکئی کے آٹے میں نمک ملائیں۔","نیم گرم پانی ڈال کر آٹا گوندھیں۔","ہاتھوں سے گول روٹی بنائیں۔","گرم توے پر دونوں طرف پکائیں۔","مکھن اور ساگ کے ساتھ پیش کریں۔"]
 },
 {
-n:"Lahori Chana",u:"لاہوری چنے",r:"Punjab",
-d:"Famous spicy chickpea curry from Lahore.",
-du:"لاہور کے مشہور مصالحے دار چنے۔",
-q:"Lahori chana curry",
-i:["Chickpeas","Onions","Tomatoes","Ginger","Garlic","Spices"],
-iu:["چنے","پیاز","ٹماٹر","ادرک","لہسن","مصالحے"],
-m:["Heat oil and fry onions.","Add ginger and garlic.","Add tomatoes and spices.","Add boiled chickpeas.","Cook and serve with naan."],
-mu:["تیل میں پیاز فرائی کریں۔","ادرک لہسن ڈالیں۔","ٹماٹر اور مصالحے شامل کریں۔","ابلے چنے ڈالیں۔","نان کے ساتھ پیش کریں۔"]
+name:"Lahori Chana",urdu:"لاہوری چنے",region:"Punjab",
+desc:"A popular spicy chickpea curry enjoyed across Lahore.",
+udesc:"لاہور کے مشہور مصالحے دار چنے۔",
+ingredients:["Boiled chickpeas","Onions","Tomatoes","Ginger and garlic","Chana masala","Oil"],
+iu:["ابلے ہوئے چنے","پیاز","ٹماٹر","ادرک اور لہسن","چنا مصالحہ","تیل"],
+method:["Heat oil and cook chopped onions.","Add ginger, garlic and tomatoes.","Add spices and cook until soft.","Add boiled chickpeas and water.","Simmer and serve with naan."],
+mu:["تیل گرم کرکے پیاز پکائیں۔","ادرک، لہسن اور ٹماٹر شامل کریں۔","مصالحے ڈال کر بھونیں۔","ابلے ہوئے چنے اور تھوڑا پانی شامل کریں۔","ہلکی آنچ پر پکائیں اور نان کے ساتھ پیش کریں۔"]
 },
 {
-n:"Murgh Cholay",u:"مرغ چھولے",r:"Punjab",
-d:"Chicken and chickpeas cooked in delicious gravy.",
-du:"چکن اور چنوں سے تیار ہونے والا مزیدار سالن۔",
-q:"Murgh cholay",
-i:["Chicken","Chickpeas","Onions","Tomatoes","Spices"],
-iu:["چکن","چنے","پیاز","ٹماٹر","مصالحے"],
-m:["Fry onions.","Add chicken and ginger garlic.","Add tomatoes and spices.","Cook chicken until tender.","Add chickpeas and simmer."],
-mu:["پیاز فرائی کریں۔","چکن اور ادرک لہسن ڈالیں۔","ٹماٹر اور مصالحے ڈالیں۔","چکن گلنے تک پکائیں۔","چنے ڈال کر دم دیں۔"]
+name:"Murgh Cholay",urdu:"مرغ چھولے",region:"Punjab",
+desc:"A Punjabi combination of chicken and chickpeas in spiced gravy.",
+udesc:"چکن اور چنوں سے تیار ہونے والا پنجاب کا مزیدار سالن۔",
+ingredients:["Chicken","Boiled chickpeas","Onions","Tomatoes","Ginger and garlic","Spices"],
+iu:["چکن","ابلے ہوئے چنے","پیاز","ٹماٹر","ادرک اور لہسن","مصالحے"],
+method:["Fry onions until golden.","Add ginger, garlic and chicken.","Add tomatoes and spices.","Cook until chicken is tender.","Add chickpeas and simmer."],
+mu:["پیاز کو سنہری ہونے تک فرائی کریں۔","ادرک، لہسن اور چکن شامل کریں۔","ٹماٹر اور مصالحے ڈالیں۔","چکن گلنے تک پکائیں۔","چنے شامل کرکے کچھ دیر دم دیں۔"]
 },
 {
-n:"Sindhi Biryani",u:"سندھی بریانی",r:"Sindh",
-d:"Aromatic rice with chicken, potatoes and spices.",
-du:"چکن، آلو اور خوشبودار مصالحوں سے تیار سندھی بریانی۔",
-q:"Sindhi biryani",
-i:["Rice","Chicken","Potatoes","Yogurt","Tomatoes","Mint"],
-iu:["چاول","چکن","آلو","دہی","ٹماٹر","پودینہ"],
-m:["Marinate chicken with yogurt.","Cook chicken with spices.","Boil rice separately.","Layer chicken and rice.","Steam until ready."],
-mu:["چکن کو دہی میں میرینیٹ کریں۔","مصالحوں کے ساتھ پکائیں۔","چاول الگ ابالیں۔","چکن اور چاول کی تہیں لگائیں۔","دم دیں۔"]
+name:"Sindhi Biryani",urdu:"سندھی بریانی",region:"Sindh",
+desc:"A famous rice dish with spiced chicken, potatoes and herbs.",
+udesc:"چکن، آلو، دہی اور خوشبودار چاولوں سے تیار ہونے والی مشہور بریانی۔",
+ingredients:["Rice","Chicken","Potatoes","Yogurt","Tomatoes","Biryani spices","Mint"],
+iu:["چاول","چکن","آلو","دہی","ٹماٹر","بریانی مصالحہ","پودینہ"],
+method:["Marinate chicken with yogurt and spices.","Cook chicken with onions and tomatoes.","Boil rice until partly cooked.","Layer rice and chicken with mint.","Steam on low heat."],
+mu:["چکن کو دہی اور مصالحوں میں میرینیٹ کریں۔","پیاز اور ٹماٹر کے ساتھ چکن پکائیں۔","چاول آدھے گلنے تک ابالیں۔","چاول اور چکن کی تہیں لگائیں۔","ہلکی آنچ پر دم دیں۔"]
 },
 {
-n:"Sindhi Sai Bhaji",u:"سندھی سائیں بھاجی",r:"Sindh",
-d:"A nutritious dish of spinach, lentils and vegetables.",
-du:"پالک، دال اور سبزیوں سے تیار غذائیت بخش پکوان۔",
-q:"Sindhi sai bhaji",
-i:["Spinach","Lentils","Tomatoes","Onions","Garlic"],
-iu:["پالک","دال","ٹماٹر","پیاز","لہسن"],
-m:["Wash and chop spinach.","Cook lentils and vegetables.","Add spices.","Mash gently.","Add garlic tempering."],
-mu:["پالک دھو کر کاٹیں۔","دال اور سبزیاں پکائیں۔","مصالحے شامل کریں۔","ہلکا سا گھوٹیں۔","لہسن کا بگھار لگائیں۔"]
+name:"Sindhi Sai Bhaji",urdu:"سندھی سائیں بھاجی",region:"Sindh",
+desc:"A nourishing dish made with spinach, lentils and vegetables.",
+udesc:"پالک، دال اور موسمی سبزیوں سے تیار ہونے والا غذائیت سے بھرپور پکوان۔",
+ingredients:["Spinach","Lentils","Tomatoes","Onions","Garlic","Green chillies"],
+iu:["پالک","دال","ٹماٹر","پیاز","لہسن","ہری مرچیں"],
+method:["Wash and chop spinach.","Cook lentils with spinach and vegetables.","Add salt and spices.","Mash gently when soft.","Prepare an onion and garlic tempering."],
+mu:["پالک دھو کر کاٹ لیں۔","دال، پالک اور سبزیوں کو پکائیں۔","نمک اور مصالحے شامل کریں۔","سب کچھ گل جائے تو گھوٹ لیں۔","پیاز اور لہسن کا بگھار لگائیں۔"]
 },
 {
-n:"Sindhi Kadhi",u:"سندھی کڑھی",r:"Sindh",
-d:"Tangy gram flour curry with tamarind and vegetables.",
-du:"بیسن، املی اور سبزیوں سے تیار کھٹی سندھی کڑھی۔",
-q:"Sindhi kadhi",
-i:["Gram flour","Tamarind","Potatoes","Tomatoes","Vegetables"],
-iu:["بیسن","املی","آلو","ٹماٹر","سبزیاں"],
-m:["Roast gram flour.","Add water while stirring.","Add vegetables and spices.","Cook until tender.","Add tamarind water."],
-mu:["بیسن بھونیں۔","چلاتے ہوئے پانی ڈالیں۔","سبزیاں اور مصالحے شامل کریں۔","گلنے تک پکائیں۔","املی کا پانی ڈالیں۔"]
+name:"Sindhi Kadhi",urdu:"سندھی کڑھی",region:"Sindh",
+desc:"A tangy gram-flour curry with tamarind and vegetables.",
+udesc:"بیسن، املی اور سبزیوں سے تیار ہونے والی کھٹی مزے دار کڑھی۔",
+ingredients:["Gram flour","Tamarind","Tomatoes","Potatoes","Seasonal vegetables","Spices"],
+iu:["بیسن","املی","ٹماٹر","آلو","موسمی سبزیاں","مصالحے"],
+method:["Roast gram flour lightly.","Add water slowly while stirring.","Add tomatoes, spices and vegetables.","Cook until vegetables are tender.","Add tamarind water and simmer."],
+mu:["بیسن کو ہلکا سا بھون لیں۔","چمچ چلاتے ہوئے آہستہ پانی ڈالیں۔","ٹماٹر، مصالحے اور سبزیاں شامل کریں۔","سبزیاں گلنے تک پکائیں۔","املی کا پانی ڈال کر پکائیں۔"]
 },
 {
-n:"Chapli Kabab",u:"چپلی کباب",r:"KPK",
-d:"Famous Peshawari minced meat kebab.",
-du:"پشاور کے مشہور مصالحے دار چپلی کباب۔",
-q:"Peshawari chapli kebab",
-i:["Minced meat","Onions","Tomatoes","Green chillies","Egg"],
-iu:["قیمہ","پیاز","ٹماٹر","ہری مرچ","انڈا"],
-m:["Mix meat and vegetables.","Add egg and spices.","Shape into patties.","Cook thoroughly on a pan.","Serve with naan."],
-mu:["قیمے میں سبزیاں ملائیں۔","انڈا اور مصالحے ڈالیں۔","کباب کی شکل دیں۔","پین میں اچھی طرح پکائیں۔","نان کے ساتھ پیش کریں۔"]
+name:"Chapli Kabab",urdu:"چپلی کباب",region:"KPK",
+desc:"A famous Peshawari minced-meat kebab with herbs and spices.",
+udesc:"قیمے اور خوشبودار مصالحوں سے تیار ہونے والا مشہور پشاوری کباب۔",
+ingredients:["Minced meat","Onions","Tomatoes","Green chillies","Coriander seeds","Egg","Spices"],
+iu:["قیمہ","پیاز","ٹماٹر","ہری مرچیں","ثابت دھنیا","انڈا","مصالحے"],
+method:["Mix minced meat with chopped vegetables and spices.","Add egg and combine.","Shape into flat patties.","Cook thoroughly on a pan.","Serve with naan and chutney."],
+mu:["قیمے میں کٹی سبزیاں اور مصالحے ملائیں۔","انڈا شامل کرکے مکس کریں۔","چپٹے کباب بنائیں۔","فرائنگ پین میں اچھی طرح پکائیں۔","نان اور چٹنی کے ساتھ پیش کریں۔"]
 },
 {
-n:"Peshawari Karahi",u:"پشاوری کڑاہی",r:"KPK",
-d:"Chicken karahi with tomatoes, ginger and green chillies.",
-du:"ٹماٹر، ادرک اور ہری مرچوں والی پشاوری کڑاہی۔",
-q:"Peshawari chicken karahi",
-i:["Chicken","Tomatoes","Ginger","Green chillies","Black pepper"],
-iu:["چکن","ٹماٹر","ادرک","ہری مرچ","کالی مرچ"],
-m:["Heat oil.","Add chicken.","Add tomatoes and spices.","Cook until tender.","Garnish with ginger."],
-mu:["تیل گرم کریں۔","چکن ڈالیں۔","ٹماٹر اور مصالحے شامل کریں۔","گلنے تک پکائیں۔","ادرک سے سجائیں۔"]
+name:"Peshawari Karahi",urdu:"پشاوری کڑاہی",region:"KPK",
+desc:"A flavourful chicken karahi with tomatoes, ginger and green chillies.",
+udesc:"ٹماٹر، ادرک اور ہری مرچوں سے تیار ہونے والی پشاوری چکن کڑاہی۔",
+ingredients:["Chicken","Tomatoes","Ginger","Green chillies","Black pepper","Salt","Oil"],
+iu:["چکن","ٹماٹر","ادرک","ہری مرچیں","کالی مرچ","نمک","تیل"],
+method:["Heat oil in a karahi.","Add chicken and cook lightly.","Add tomatoes, salt and pepper.","Cook until chicken is tender.","Garnish with ginger and chillies."],
+mu:["کڑاہی میں تیل گرم کریں۔","چکن ڈال کر ہلکا پکائیں۔","ٹماٹر، نمک اور کالی مرچ شامل کریں۔","چکن گلنے تک پکائیں۔","ادرک اور ہری مرچوں سے سجا کر پیش کریں۔"]
 },
 {
-n:"Kabuli Pulao",u:"کابلی پلاؤ",r:"KPK",
-d:"Fragrant rice with meat, carrots and raisins.",
-du:"گوشت، گاجر اور کشمش والا خوشبودار پلاؤ۔",
-q:"Kabuli pulao",
-i:["Rice","Meat","Carrots","Raisins","Onions"],
-iu:["چاول","گوشت","گاجر","کشمش","پیاز"],
-m:["Cook meat with spices.","Prepare broth.","Cook rice in broth.","Prepare carrots and raisins.","Combine and serve."],
-mu:["گوشت مصالحوں کے ساتھ پکائیں۔","یخنی تیار کریں۔","یخنی میں چاول پکائیں۔","گاجر اور کشمش تیار کریں۔","سب ملا کر پیش کریں۔"]
+name:"Kabuli Pulao",urdu:"کابلی پلاؤ",region:"KPK",
+desc:"A fragrant rice dish with meat, carrots and raisins.",
+udesc:"گوشت، گاجر اور کشمش کے ساتھ تیار ہونے والا خوشبودار پلاؤ۔",
+ingredients:["Rice","Meat","Carrots","Raisins","Onions","Whole spices"],
+iu:["چاول","گوشت","گاجر","کشمش","پیاز","ثابت گرم مصالحہ"],
+method:["Cook meat with onions and whole spices.","Prepare broth from the meat.","Cook rice in the broth.","Prepare carrots and raisins separately.","Serve rice with meat and garnish."],
+mu:["گوشت کو پیاز اور ثابت مصالحے کے ساتھ پکائیں۔","گوشت کی یخنی تیار کریں۔","یخنی میں چاول پکائیں۔","گاجر اور کشمش الگ تیار کریں۔","چاولوں پر گوشت، گاجر اور کشمش ڈالیں۔"]
 },
 {
-n:"Balochi Sajji",u:"بلوچی سجی",r:"Balochistan",
-d:"Traditional roasted meat speciality of Balochistan.",
-du:"بلوچستان کی مشہور روایتی سجی۔",
-q:"Balochi sajji",
-i:["Chicken","Salt","Lemon","Ginger","Black pepper"],
-iu:["چکن","نمک","لیموں","ادرک","کالی مرچ"],
-m:["Prepare the meat.","Add salt and spices.","Allow to marinate.","Roast until cooked.","Serve with rice."],
-mu:["چکن صاف کریں۔","نمک اور مصالحے لگائیں۔","مصالحہ جذب ہونے دیں۔","اچھی طرح روسٹ کریں۔","چاول کے ساتھ پیش کریں۔"]
+name:"Balochi Sajji",urdu:"بلوچی سجی",region:"Balochistan",
+desc:"A celebrated Balochi speciality made with seasoned roasted meat.",
+udesc:"بلوچستان کی مشہور روایتی سجی جو مصالحہ لگا کر بھنے ہوئے گوشت سے تیار ہوتی ہے۔",
+ingredients:["Whole chicken or meat","Salt","Lemon","Ginger garlic","Black pepper","Spices"],
+iu:["ثابت چکن یا گوشت","نمک","لیموں","ادرک لہسن","کالی مرچ","مصالحے"],
+method:["Clean and prepare the meat.","Season with salt, lemon and spices.","Allow flavours to develop.","Roast until fully cooked.","Serve with rice or naan."],
+mu:["چکن یا گوشت صاف کریں۔","نمک، لیموں اور مصالحے لگائیں۔","کچھ دیر مصالحہ جذب ہونے دیں۔","مکمل پکنے تک روسٹ کریں۔","چاول یا نان کے ساتھ پیش کریں۔"]
 },
 {
-n:"Kaak",u:"کاک",r:"Balochistan",
-d:"Traditional Balochi hard bread.",
-du:"بلوچستان کی روایتی سخت روٹی۔",
-q:"Balochi kaak bread",
-i:["Wheat flour","Water","Salt","Yeast"],
-iu:["گندم کا آٹا","پانی","نمک","خمیر"],
-m:["Mix flour and yeast.","Add water and knead.","Rest the dough.","Shape the bread.","Bake until cooked."],
-mu:["آٹا اور خمیر ملائیں۔","پانی ڈال کر گوندھیں۔","آٹے کو آرام دیں۔","روٹی کی شکل دیں۔","پکنے تک بیک کریں۔"]
+name:"Kaak",urdu:"کاک",region:"Balochistan",
+desc:"A traditional hard bread associated with Balochi food culture.",
+udesc:"بلوچی کھانوں کی ثقافت سے جڑی روایتی سخت روٹی۔",
+ingredients:["Wheat flour","Water","Salt","Yeast","A little oil"],
+iu:["گندم کا آٹا","پانی","نمک","خمیر","تھوڑا سا تیل"],
+method:["Mix flour, yeast and salt.","Add water and knead dough.","Allow dough to rest.","Shape into bread.","Bake until cooked."],
+mu:["آٹے میں خمیر اور نمک ملائیں۔","پانی ڈال کر آٹا گوندھیں۔","آٹے کو کچھ دیر رکھیں۔","روٹی کی شکل دیں۔","اچھی طرح پکنے تک بیک کریں۔"]
 },
 {
-n:"Kashmiri Rogan Josh",u:"کشمیری روغن جوش",r:"Kashmir",
-d:"A fragrant meat curry with yogurt and spices.",
-du:"دہی اور خوشبودار مصالحوں والا کشمیری سالن۔",
-q:"Kashmiri rogan josh",
-i:["Mutton","Yogurt","Onions","Ginger","Fennel"],
-iu:["مٹن","دہی","پیاز","ادرک","سونف"],
-m:["Heat oil and spices.","Add meat.","Add yogurt and seasoning.","Add water and cook until tender.","Serve with rice."],
-mu:["تیل اور مصالحے گرم کریں۔","گوشت شامل کریں۔","دہی اور مصالحے ڈالیں۔","پانی ڈال کر گوشت گلائیں۔","چاول کے ساتھ پیش کریں۔"]
+name:"Kashmiri Rogan Josh",urdu:"کشمیری روغن جوش",region:"Kashmir",
+desc:"A fragrant Kashmiri-style meat curry with yogurt and spices.",
+udesc:"دہی اور خوشبودار مصالحوں سے تیار ہونے والا کشمیری طرز کا گوشت کا سالن۔",
+ingredients:["Mutton","Yogurt","Onions","Ginger","Fennel powder","Kashmiri chilli","Whole spices"],
+iu:["مٹن","دہی","پیاز","ادرک","سونف پاؤڈر","کشمیری مرچ","ثابت گرم مصالحہ"],
+method:["Heat oil and add whole spices.","Add meat and cook lightly.","Add yogurt and ground spices.","Add water and cook until tender.","Serve hot with rice."],
+mu:["تیل گرم کرکے ثابت مصالحہ ڈالیں۔","گوشت شامل کرکے بھونیں۔","دہی اور پسا ہوا مصالحہ شامل کریں۔","پانی ڈال کر گوشت گلنے تک پکائیں۔","چاولوں کے ساتھ پیش کریں۔"]
 },
 {
-n:"Kashmiri Chai",u:"کشمیری چائے",r:"Kashmir",
-d:"Traditional pink tea with a special flavour.",
-du:"خوبصورت گلابی رنگ اور منفرد ذائقے والی چائے۔",
-q:"Kashmiri pink chai",
-i:["Tea leaves","Water","Milk","Cardamom","Baking soda"],
-iu:["چائے کی پتی","پانی","دودھ","الائچی","میٹھا سوڈا"],
-m:["Boil tea with water.","Simmer until colour develops.","Add cold water.","Strain and add milk.","Add salt or sugar."],
-mu:["پتی پانی میں ابالیں۔","گہرا رنگ آنے تک پکائیں۔","ٹھنڈا پانی ڈالیں۔","چھان کر دودھ شامل کریں۔","نمک یا چینی ڈالیں۔"]
+name:"Kashmiri Chai",urdu:"کشمیری چائے",region:"Kashmir",
+desc:"A traditional pink tea known for its beautiful colour.",
+udesc:"اپنے خوبصورت گلابی رنگ کے لیے مشہور روایتی کشمیری چائے۔",
+ingredients:["Kashmiri tea leaves","Water","Milk","Salt or sugar","Cardamom","Baking soda"],
+iu:["کشمیری چائے کی پتی","پانی","دودھ","نمک یا چینی","الائچی","میٹھا سوڈا"],
+method:["Boil tea leaves with water and a little baking soda.","Simmer until the tea develops colour.","Add cold water and mix.","Strain and add milk.","Add salt or sugar as preferred."],
+mu:["پتی کو پانی اور تھوڑے سوڈے کے ساتھ ابالیں۔","گہرا رنگ آنے تک پکائیں۔","ٹھنڈا پانی شامل کرکے مکس کریں۔","چھان کر دودھ شامل کریں۔","پسند کے مطابق نمک یا چینی ڈالیں۔"]
 },
 {
-n:"Chapshuro",u:"چپ شورو",r:"Gilgit-Baltistan",
-d:"Mountain-style stuffed meat bread.",
-du:"گلگت بلتستان کا روایتی قیمے سے بھرا نان۔",
-q:"Chapshuro Gilgit Baltistan",
-i:["Wheat flour","Minced meat","Onions","Tomatoes","Green chillies"],
-iu:["گندم کا آٹا","قیمہ","پیاز","ٹماٹر","ہری مرچ"],
-m:["Prepare dough.","Mix meat and vegetables.","Roll the dough.","Add filling and seal.","Cook until golden and fully cooked."],
-mu:["آٹا گوندھیں۔","قیمہ اور سبزیاں ملائیں۔","آٹا بیلیں۔","قیمہ بھر کر کنارے بند کریں۔","اچھی طرح پکائیں۔"]
+name:"Chapshuro",urdu:"چپ شورو",region:"Gilgit-Baltistan",
+desc:"A traditional stuffed meat bread from Gilgit-Baltistan.",
+udesc:"گلگت بلتستان کا روایتی گوشت بھرا ہوا نان نما پکوان۔",
+ingredients:["Wheat flour","Minced meat","Onions","Tomatoes","Green chillies","Salt","Spices"],
+iu:["گندم کا آٹا","قیمہ","پیاز","ٹماٹر","ہری مرچیں","نمک","مصالحے"],
+method:["Prepare a soft dough.","Mix minced meat with vegetables and spices.","Roll dough into rounds.","Add filling and seal the edges.","Cook until golden and fully cooked."],
+mu:["آٹے سے نرم آٹا گوندھیں۔","قیمے میں سبزیاں اور مصالحے ملائیں۔","آٹے کے پیڑے بیلیں۔","درمیان میں قیمہ رکھ کر کنارے بند کریں۔","سنہری ہونے اور اندر تک پکنے تک پکائیں۔"]
 }
 ];
 
-let active="All";
-const grid=document.getElementById("grid");
-const search=document.getElementById("search");
+const images={
+"Sarson Ka Saag":"https://commons.wikimedia.org/wiki/Special:FilePath/Sarsoon%20Ka%20Saag%20Cooked.JPG?width=900",
+"Makki Ki Roti":"https://commons.wikimedia.org/wiki/Special:FilePath/Makki%20Di%20Roti.JPG?width=900",
+"Lahori Chana":"https://commons.wikimedia.org/wiki/Special:FilePath/Channa%20Masala.jpg?width=900",
+"Sindhi Biryani":"https://commons.wikimedia.org/wiki/Special:FilePath/Sindhi%20Biryani.JPG?width=900",
+"Sindhi Sai Bhaji":"https://commons.wikimedia.org/wiki/Special:FilePath/Sindhi%20Sai%20Bhaji.JPG?width=900",
+"Sindhi Kadhi":"https://commons.wikimedia.org/wiki/Special:FilePath/Sindhi%20Kadhi.JPG?width=900",
+"Peshawari Karahi":"https://commons.wikimedia.org/wiki/Special:FilePath/Chicken%20Karahi%20in%20Pakistan.jpg?width=900",
+"Balochi Sajji":"https://commons.wikimedia.org/wiki/Special:FilePath/Balochi%20Namkeen%20Roast.JPG?width=900"
+};
 
-function showRecipes(){
- const term=search.value.toLowerCase().trim();
- const list=recipes.filter(r=>
- (active==="All"||r.r===active)&&
- (r.n+" "+r.u+" "+r.r+" "+r.d).toLowerCase().includes(term)
- );
-
- grid.innerHTML=list.map(r=>`
- <article class="card">
- <img class="food-photo"
- src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(r.q.replaceAll(" ","_"))}.jpg"
- alt="${r.n}"
- onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1547592180-85f173990554?w=700'">
- <div class="card-body">
- <span class="region">${r.r}</span>
- <h3>${r.n}</h3>
- <div class="urdu">${r.u}</div>
- <p>${r.d}</p>
- <p class="urdu urdu-desc">${r.du}</p>
- <button class="recipe" onclick="this.nextElementSibling.classList.toggle('open')">
- View Recipe | ترکیب دیکھیں ＋
- </button>
- <div class="details">
- <h4>Ingredients | اجزاء</h4>
- <ul>${r.i.map(x=>`<li>${x}</li>`).join("")}</ul>
- <ul class="urdu urdu-list">${r.iu.map(x=>`<li>${x}</li>`).join("")}</ul>
- <h4>Cooking Method | طریقہ</h4>
- <ol>${
+const grid=d

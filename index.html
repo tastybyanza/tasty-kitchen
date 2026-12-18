@@ -6,705 +6,762 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tasty Kitchen | Taste of Pakistan</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
 <style>
+:root {
+  --green: #145c38;
+  --dark: #083b27;
+  --light: #f4f8ef;
+  --gold: #d9a441;
+  --white: #fff;
+}
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f7f9f4;
-    color: #243b2d;
+  font-family: 'Poppins', sans-serif;
+  background: var(--light);
+  color: #26352b;
 }
 
-/* HEADER */
-
-header {
-    background: #075b35;
-    color: white;
-    padding: 22px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
+/* NAVIGATION */
+nav {
+  background: #0b3d29;
+  color: white;
+  padding: 15px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 15px #0002;
 }
 
 .logo {
-    font-size: 27px;
-    font-weight: bold;
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  color: #f3d58b;
+  font-weight: bold;
 }
 
 nav a {
-    color: white;
-    text-decoration: none;
-    margin: 10px;
-    font-weight: bold;
+  color: white;
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 14px;
 }
 
 nav a:hover {
-    color: #e8d49b;
+  color: #f3d58b;
 }
 
-/* HERO SECTION */
-
+/* HERO - PUNJAB VILLAGE */
 .hero {
-    min-height: 510px;
-    background:
-    linear-gradient(rgba(0,35,17,.62),
-    rgba(0,35,17,.65)),
-    url("https://loremflickr.com/1600/900/pakistan,village,fields")
-    center/cover no-repeat;
+  min-height: 570px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 50px 20px;
+  color: white;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: white;
-    padding: 30px;
+  background-image:
+    linear-gradient(rgba(3, 35, 19, 0.48), rgba(3, 35, 19, 0.68)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/A_village_in_punjab.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #315b37;
 }
 
 .hero-content {
-    max-width: 800px;
+  max-width: 850px;
+  padding: 35px;
+  background: rgba(0, 35, 20, 0.28);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 18px;
+  backdrop-filter: blur(3px);
 }
 
 .hero h1 {
-    font-size: clamp(32px, 6vw, 58px);
-    margin-bottom: 15px;
-    letter-spacing: 2px;
+  font-size: clamp(34px, 6vw, 65px);
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 2px 3px 8px #000;
+  line-height: 1.2;
 }
 
 .hero h2 {
-    color: #f4dda1;
-    font-size: clamp(21px, 4vw, 32px);
-    margin-bottom: 18px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 4vw, 39px);
+  color: #f5d68e;
+  margin: 18px 0;
 }
 
 .hero p {
-    font-size: 17px;
-    line-height: 1.8;
+  font-size: 16px;
+  line-height: 1.8;
 }
 
 .hero-btn {
-    display: inline-block;
-    margin-top: 25px;
-    padding: 13px 28px;
-    background: #e5c779;
-    color: #174a2d;
-    text-decoration: none;
-    border-radius: 30px;
-    font-weight: bold;
+  display: inline-block;
+  margin-top: 25px;
+  background: #e2b64f;
+  color: #143b25;
+  text-decoration: none;
+  padding: 13px 28px;
+  border-radius: 30px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.hero-btn:hover {
+  background: white;
+  transform: translateY(-3px);
 }
 
 /* INTRO */
-
 .intro {
-    text-align: center;
-    padding: 55px 20px 25px;
+  text-align: center;
+  padding: 65px 20px 35px;
 }
 
-.intro h2 {
-    color: #075b35;
-    font-size: 32px;
-    margin-bottom: 12px;
+.section-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--green);
+  font-size: clamp(29px, 4vw, 42px);
+  margin-bottom: 12px;
 }
 
 .intro p {
-    max-width: 700px;
-    margin: auto;
-    line-height: 1.8;
-    color: #627064;
+  max-width: 750px;
+  margin: auto;
+  line-height: 1.8;
+  color: #58665b;
 }
 
-/* REGIONS */
-
-.regions {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 25px 15px;
+/* SEARCH AND FILTERS */
+.controls {
+  max-width: 1100px;
+  margin: 20px auto 35px;
+  padding: 0 20px;
+  text-align: center;
 }
 
-.region-btn {
-    border: 1px solid #075b35;
-    background: white;
-    color: #075b35;
-    padding: 10px 18px;
-    border-radius: 25px;
-    cursor: pointer;
-    font-weight: bold;
+.search-box {
+  width: 100%;
+  max-width: 500px;
+  padding: 14px 20px;
+  border: 1px solid #cbd9cc;
+  border-radius: 30px;
+  outline: none;
+  font-family: inherit;
+  font-size: 15px;
+  margin-bottom: 20px;
 }
 
-.region-btn.active,
-.region-btn:hover {
-    background: #075b35;
-    color: white;
+.search-box:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 7px #145c3840;
 }
 
-/* SEARCH */
-
-.search {
-    text-align: center;
-    padding: 15px;
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
 }
 
-.search input {
-    width: 90%;
-    max-width: 450px;
-    padding: 14px 20px;
-    border: 2px solid #075b35;
-    border-radius: 30px;
-    outline: none;
-    font-size: 15px;
+.filter-btn {
+  border: 1px solid var(--green);
+  background: white;
+  color: var(--green);
+  padding: 9px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: .3s;
 }
 
-/* RECIPE SECTION */
-
-.section-title {
-    text-align: center;
-    color: #075b35;
-    font-size: 30px;
-    margin: 30px 10px;
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--green);
+  color: white;
 }
 
-.recipes {
-    display: grid;
-    grid-template-columns:
-    repeat(auto-fit, minmax(245px, 1fr));
-    gap: 25px;
-    padding: 20px 6%;
+/* RECIPE CARDS */
+.recipe-grid {
+  max-width: 1250px;
+  margin: auto;
+  padding: 0 25px 70px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 27px;
 }
 
 .recipe-card {
-    background: white;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 4px 15px #183d2515;
-    border: 1px solid #e2eadd;
-    transition: .3s;
+  background: white;
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 5px 22px #183d2412;
+  transition: .3s;
+  border: 1px solid #e8eee7;
 }
 
 .recipe-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 8px 22px #183d2530;
+  transform: translateY(-7px);
+  box-shadow: 0 12px 28px #183d2425;
 }
 
-.food-image {
-    width: 100%;
-    height: 190px;
-    object-fit: cover;
-    display: block;
-    background: #e4eddf;
+.food-photo {
+  width: 100%;
+  height: 215px;
+  object-fit: cover;
+  display: block;
+  background: #e5eee2;
+}
+
+.photo-placeholder {
+  height: 215px;
+  background: linear-gradient(135deg, #e7f0df, #c5d9bb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: var(--green);
+  text-align: center;
+  padding: 15px;
+}
+
+.photo-placeholder span {
+  font-size: 55px;
+}
+
+.photo-placeholder small {
+  margin-top: 8px;
+  font-weight: 600;
 }
 
 .card-content {
-    padding: 20px;
+  padding: 20px;
 }
 
-.region-name {
-    color: #a17a29;
-    font-size: 13px;
-    font-weight: bold;
+.region {
+  display: inline-block;
+  background: #e7f2e7;
+  color: #17603b;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin-bottom: 10px;
 }
 
-.recipe-card h3 {
-    color: #075b35;
-    margin: 8px 0;
-    font-size: 21px;
+.card-content h3 {
+  color: #174b30;
+  font-size: 19px;
+  margin-bottom: 8px;
 }
 
-.recipe-card p {
-    color: #657168;
-    font-size: 14px;
-    line-height: 1.6;
+.card-content p {
+  font-size: 13px;
+  color: #69756c;
+  line-height: 1.7;
+  min-height: 65px;
 }
 
-.recipe-card button {
-    background: #075b35;
-    color: white;
-    border: none;
-    padding: 11px 20px;
-    margin-top: 15px;
-    border-radius: 6px;
-    cursor: pointer;
+.recipe-btn {
+  width: 100%;
+  margin-top: 16px;
+  background: var(--green);
+  border: none;
+  color: white;
+  padding: 11px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.recipe-card button:hover {
-    background: #0b7947;
+.recipe-btn:hover {
+  background: #0a3c26;
 }
 
+/* RECIPE DETAILS */
 .details {
-    display: none;
-    padding: 15px;
-    background: #f0f6ed;
-    margin-top: 15px;
-    border-radius: 8px;
+  display: none;
+  padding: 15px 0 0;
+  border-top: 1px solid #e5eae4;
+  margin-top: 15px;
 }
 
 .details h4 {
-    color: #075b35;
-    margin: 10px 0 5px;
+  color: var(--green);
+  margin: 12px 0 6px;
 }
 
-.details ul {
-    padding-left: 20px;
+.details ul,
+.details ol {
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #59645b;
 }
 
-.details li,
-.details p {
-    font-size: 13px;
-    margin-bottom: 5px;
-    line-height: 1.6;
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px;
+  color: #526456;
 }
 
 /* CULTURE SECTION */
-
 .culture {
-    background: #e8f0e4;
-    text-align: center;
-    padding: 55px 20px;
-    margin-top: 45px;
-}
-
-.culture h2 {
-    color: #075b35;
-    font-size: 30px;
-    margin-bottom: 15px;
+  background: #e8f0e5;
+  padding: 65px 20px;
+  text-align: center;
 }
 
 .culture p {
-    max-width: 750px;
-    margin: auto;
-    line-height: 1.8;
+  max-width: 800px;
+  margin: 15px auto;
+  line-height: 1.9;
+  color: #526456;
 }
 
 /* FOOTER */
-
 footer {
-    background: #064729;
-    color: white;
-    text-align: center;
-    padding: 30px 15px;
+  background: #083b27;
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
 }
 
 footer h2 {
-    margin-bottom: 10px;
+  color: #f3d58b;
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 10px;
 }
 
 footer p {
-    font-size: 14px;
-    margin: 5px;
+  font-size: 13px;
+  line-height: 1.8;
 }
 
-@media(max-width: 600px) {
-    header {
-        justify-content: center;
-        gap: 15px;
-    }
+@media(max-width: 650px) {
+  nav {
+    padding: 13px 5%;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
 
-    nav {
-        text-align: center;
-    }
+  .logo {
+    font-size: 23px;
+  }
 
-    nav a {
-        margin: 7px;
-        font-size: 13px;
-    }
+  nav a {
+    margin-left: 10px;
+    font-size: 12px;
+  }
 
-    .hero {
-        min-height: 420px;
-    }
+  .hero {
+    min-height: 480px;
+  }
 
-    .recipes {
-        padding: 15px 5%;
-    }
+  .hero-content {
+    padding: 25px 15px;
+  }
+
+  .recipe-grid {
+    padding: 0 15px 50px;
+    gap: 20px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">🍃 Tasty Kitchen</div>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#recipes">Recipes</a>
-        <a href="#culture">Our Culture</a>
-    </nav>
-</header>
+<nav>
+  <div class="logo">Tasty Kitchen 🍃</div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#recipes">Recipes</a>
+    <a href="#culture">Our Culture</a>
+  </div>
+</nav>
 
 <!-- HERO -->
-
-<section class="hero" id="home">
-    <div class="hero-content">
-        <h1>PROUD TO BE A PAKISTANI 🇵🇰</h1>
-
-        <h2>Proud of Our Rich Culture</h2>
-
-        <p>
-        Celebrating the beauty of Pakistan,
-        its traditions, regional flavours and
-        the delicious food that brings us together.
-        Discover the taste of our homeland!
-        </p>
-
-        <a href="#recipes" class="hero-btn">
-            Explore Pakistani Recipes
-        </a>
-    </div>
-</section>
-
-<!-- INTRO -->
-
-<section class="intro">
-    <h2>A Taste of Pakistan</h2>
-
+<header class="hero" id="home">
+  <div class="hero-content">
+    <h1>PROUD TO BE A PAKISTANI 🇵🇰</h1>
+    <h2>Proud of Our Rich Culture</h2>
     <p>
-    From the green fields of Punjab to the
-    traditional kitchens of Sindh, from the
-    mountains of Khyber Pakhtunkhwa to the
-    rich flavours of Balochistan, every region
-    has a special story told through its food.
+      From the green fields of Punjab to the beautiful valleys of Pakistan,
+      every region has its own taste, traditions and stories.
+      Let's celebrate our beautiful food heritage!
     </p>
+    <a href="#recipes" class="hero-btn">Explore Pakistani Recipes</a>
+  </div>
+</header>
+
+<!-- INTRODUCTION -->
+<section class="intro" id="recipes">
+  <h2 class="section-title">Taste the Flavours of Pakistan</h2>
+  <p>
+    Pakistan is a land of diverse cultures and traditional foods.
+    Discover 15 famous dishes from Punjab, Sindh, Khyber Pakhtunkhwa,
+    Balochistan, Kashmir and Gilgit-Baltistan.
+  </p>
 </section>
 
-<!-- FILTERS -->
+<!-- SEARCH AND FILTERS -->
+<div class="controls">
+  <input
+    type="text"
+    id="searchInput"
+    class="search-box"
+    placeholder="🔍 Search your favourite Pakistani food..."
+  >
 
-<div class="regions">
-    <button class="region-btn active"
-    onclick="filterRegion('All',this)">All</button>
-
-    <button class="region-btn"
-    onclick="filterRegion('Punjab',this)">Punjab</button>
-
-    <button class="region-btn"
-    onclick="filterRegion('Sindh',this)">Sindh</button>
-
-    <button class="region-btn"
-    onclick="filterRegion('Khyber Pakhtunkhwa',this)">KPK</button>
-
-    <button class="region-btn"
-    onclick="filterRegion('Balochistan',this)">Balochistan</button>
-
-    <button class="region-btn"
-    onclick="filterRegion('Kashmir',this)">Kashmir</button>
-
-    <button class="region-btn"
-    onclick="filterRegion('Gilgit-Baltistan',this)">Gilgit-Baltistan</button>
+  <div class="filters">
+    <button class="filter-btn active" data-region="All">All Foods</button>
+    <button class="filter-btn" data-region="Punjab">Punjab</button>
+    <button class="filter-btn" data-region="Sindh">Sindh</button>
+    <button class="filter-btn" data-region="KPK">KPK</button>
+    <button class="filter-btn" data-region="Balochistan">Balochistan</button>
+    <button class="filter-btn" data-region="Kashmir">Kashmir</button>
+    <button class="filter-btn" data-region="Gilgit-Baltistan">Gilgit-Baltistan</button>
+  </div>
 </div>
 
-<div class="search">
-    <input type="text" id="search"
-    placeholder="Search Pakistani recipes..."
-    oninput="searchRecipes()">
-</div>
-
-<h2 class="section-title" id="recipes">
-    Our Traditional Pakistani Recipes
-</h2>
-
-<section class="recipes" id="recipeList"></section>
+<!-- RECIPE CARDS -->
+<div class="recipe-grid" id="recipeGrid"></div>
 
 <!-- CULTURE -->
-
 <section class="culture" id="culture">
-    <h2>Our Food, Our Heritage 🇵🇰</h2>
-
-    <p>
-    Pakistani cuisine is more than just food.
-    It represents our history, hospitality,
-    traditions and regional diversity.
-    Every recipe carries the taste of home
-    and the love of our culture.
-    </p>
+  <h2 class="section-title">Our Food, Our Identity 🇵🇰</h2>
+  <p>
+    Pakistani food is more than just a meal. It represents our history,
+    hospitality, family traditions and cultural diversity.
+    Every province brings a unique flavour to our national identity.
+    We are proud of our beautiful Pakistan and its rich culture.
+  </p>
 </section>
 
+<!-- FOOTER -->
 <footer>
-    <h2>🍃 Tasty Kitchen</h2>
-    <p>Celebrating the Traditional Taste of Pakistan</p>
-    <p>Made with Love ❤️</p>
-    <p>© 2026 Tasty Kitchen | All Rights Reserved</p>
+  <h2>Tasty Kitchen</h2>
+  <p>Celebrating Pakistani Food, Culture & Traditions 🇵🇰</p>
+  <p>Made with ❤️ for the love of Pakistan</p>
+  <p>© 2026 Tasty Kitchen | All Rights Reserved</p>
 </footer>
 
 <script>
-
-/* ALL 15 RECIPES */
-
 const recipes = [
-
 {
-name:"Sarson Ka Saag",
-region:"Punjab",
-photo:"sarson,saag",
-description:"A traditional Punjabi favourite made with mustard greens.",
-ingredients:["Mustard greens","Spinach","Ginger","Garlic","Green chillies","Corn flour"],
-method:"Wash and chop the greens. Cook with ginger, garlic and chillies until soft. Mash, add corn flour and cook until thick. Serve hot."
+ name: "Sarson Ka Saag",
+ region: "Punjab",
+ description: "A traditional Punjabi winter dish made with mustard greens.",
+ photo: "Sarson ka saag Pakistani food",
+ emoji: "🥬",
+ ingredients: ["Mustard leaves", "Spinach", "Ginger and garlic", "Green chillies", "Corn flour", "Butter"],
+ method: ["Wash and chop the leafy vegetables.", "Cook them with ginger, garlic and chillies until soft.", "Mash or blend the cooked greens.", "Add corn flour and cook until thick.", "Serve hot with butter."]
 },
-
 {
-name:"Makki Ki Roti",
-region:"Punjab",
-photo:"makki,roti",
-description:"Traditional Punjabi corn flour flatbread.",
-ingredients:["Corn flour","Warm water","Salt"],
-method:"Mix corn flour with warm water and salt. Prepare a soft dough, shape into flatbreads and cook on a hot griddle."
+ name: "Makki Ki Roti",
+ region: "Punjab",
+ description: "Traditional cornmeal flatbread, best enjoyed with sarson ka saag.",
+ photo: "Makki ki roti corn bread",
+ emoji: "🫓",
+ ingredients: ["Corn flour", "Warm water", "Salt", "Butter or ghee"],
+ method: ["Mix corn flour and salt.", "Gradually add warm water to make a soft dough.", "Shape into flat round breads.", "Cook on a hot tawa on both sides.", "Serve with butter and saag."]
 },
-
 {
-name:"Lahori Chana",
-region:"Punjab",
-photo:"chana,masala",
-description:"A delicious and spicy chickpea dish from Lahore.",
-ingredients:["Chickpeas","Onion","Tomatoes","Ginger garlic","Chana masala","Oil"],
-method:"Boil chickpeas. Cook onion, tomatoes and spices. Add chickpeas and simmer until the gravy becomes thick."
+ name: "Lahori Chana",
+ region: "Punjab",
+ description: "A popular spicy chickpea curry enjoyed across Lahore.",
+ photo: "Lahori chana chickpea curry",
+ emoji: "🍲",
+ ingredients: ["Boiled chickpeas", "Onions", "Tomatoes", "Ginger and garlic", "Chana masala", "Oil"],
+ method: ["Heat oil and cook chopped onions.", "Add ginger, garlic and tomatoes.", "Add spices and cook until soft.", "Add boiled chickpeas and some water.", "Simmer and serve with naan."]
 },
-
 {
-name:"Murgh Cholay",
-region:"Punjab",
-photo:"chicken,chickpea,curry",
-description:"A famous combination of chicken and chickpeas.",
-ingredients:["Chicken","Boiled chickpeas","Tomatoes","Onion","Ginger garlic","Spices"],
-method:"Cook onion, tomatoes and spices. Add chicken and cook thoroughly. Add boiled chickpeas and simmer."
+ name: "Murgh Cholay",
+ region: "Punjab",
+ description: "A delicious combination of chicken and chickpeas in spicy gravy.",
+ photo: "Murgh cholay chicken chickpeas",
+ emoji: "🍗",
+ ingredients: ["Chicken", "Boiled chickpeas", "Onions", "Tomatoes", "Ginger and garlic", "Spices"],
+ method: ["Fry onions until golden.", "Add ginger, garlic and chicken.", "Add tomatoes and spices.", "Cook until chicken is tender.", "Add chickpeas and simmer before serving."]
 },
-
 {
-name:"Sindhi Biryani",
-region:"Sindh",
-photo:"chicken,biryani",
-description:"A flavourful rice dish famous throughout Sindh.",
-ingredients:["Rice","Chicken","Yogurt","Potatoes","Tomatoes","Biryani spices","Mint"],
-method:"Cook chicken with yogurt, potatoes, tomatoes and spices. Boil rice separately. Layer both and steam until done."
+ name: "Sindhi Biryani",
+ region: "Sindh",
+ description: "A famous aromatic rice dish with spices, potatoes and chicken.",
+ photo: "Sindhi Biryani",
+ emoji: "🍛",
+ ingredients: ["Rice", "Chicken", "Potatoes", "Yogurt", "Tomatoes", "Biryani spices", "Mint"],
+ method: ["Marinate chicken with yogurt and spices.", "Cook chicken with onions and tomatoes.", "Boil rice separately until partly cooked.", "Layer rice and chicken with mint.", "Steam on low heat until ready."]
 },
-
 {
-name:"Sindhi Sai Bhaji",
-region:"Sindh",
-photo:"spinach,lentil,curry",
-description:"A nutritious traditional vegetable and lentil dish.",
-ingredients:["Spinach","Lentils","Tomatoes","Onion","Garlic","Green chillies"],
-method:"Cook lentils with spinach and vegetables until soft. Mash lightly. Prepare garlic and onion tempering and mix."
+ name: "Sindhi Sai Bhaji",
+ region: "Sindh",
+ description: "A nutritious spinach and lentil curry from Sindhi cuisine.",
+ photo: "Sindhi Sai Bhaji",
+ emoji: "🥬",
+ ingredients: ["Spinach", "Lentils", "Tomatoes", "Onions", "Garlic", "Green chillies"],
+ method: ["Wash and chop spinach.", "Cook lentils with spinach and vegetables.", "Add salt and spices.", "Mash gently when everything is soft.", "Prepare a garlic and onion tempering and add it."]
 },
-
 {
-name:"Sindhi Kadhi",
-region:"Sindh",
-photo:"sindhi,kadhi,curry",
-description:"A tangy gram flour curry with vegetables.",
-ingredients:["Gram flour","Tamarind","Potatoes","Carrots","Tomatoes","Curry leaves"],
-method:"Roast gram flour lightly. Add water gradually. Add vegetables, spices and tamarind. Cook until vegetables are tender."
+ name: "Sindhi Kadhi",
+ region: "Sindh",
+ description: "A tangy gram-flour curry cooked with seasonal vegetables.",
+ photo: "Sindhi Kadhi curry",
+ emoji: "🥘",
+ ingredients: ["Gram flour", "Tamarind", "Tomatoes", "Potatoes", "Drumsticks or vegetables", "Spices"],
+ method: ["Roast gram flour lightly.", "Add water slowly while stirring.", "Add tomatoes, spices and vegetables.", "Cook until vegetables become tender.", "Add tamarind water and simmer."]
 },
-
 {
-name:"Chapli Kabab",
-region:"Khyber Pakhtunkhwa",
-photo:"chapli,kebab",
-description:"A famous Peshawari minced meat speciality.",
-ingredients:["Minced meat","Onion","Tomatoes","Green chillies","Coriander","Spices"],
-method:"Mix minced meat with chopped vegetables and spices. Shape into flat patties and cook thoroughly in a pan."
+ name: "Chapli Kabab",
+ region: "KPK",
+ description: "A famous Peshawari-style flat minced meat kebab.",
+ photo: "Chapli Kabab Peshawari",
+ emoji: "🍖",
+ ingredients: ["Minced meat", "Onions", "Tomatoes", "Green chillies", "Coriander seeds", "Egg", "Spices"],
+ method: ["Mix minced meat with chopped vegetables and spices.", "Add egg and combine well.", "Shape into flat round patties.", "Cook on a pan until fully cooked.", "Serve with naan and chutney."]
 },
-
 {
-name:"Peshawari Karahi",
-region:"Khyber Pakhtunkhwa",
-photo:"peshawari,chicken,karahi",
-description:"A traditional chicken dish with tomato-based gravy.",
-ingredients:["Chicken","Tomatoes","Ginger","Green chillies","Black pepper","Salt"],
-method:"Cook chicken in a pan. Add tomatoes and spices. Cook until tomatoes soften and chicken is fully cooked."
+ name: "Peshawari Karahi",
+ region: "KPK",
+ description: "A rich and flavourful meat karahi associated with Peshawar.",
+ photo: "Peshawari chicken karahi",
+ emoji: "🍗",
+ ingredients: ["Chicken", "Tomatoes", "Ginger", "Green chillies", "Black pepper", "Salt", "Oil"],
+ method: ["Heat oil in a karahi.", "Add chicken and cook until lightly golden.", "Add tomatoes, salt and pepper.", "Cook until tomatoes form a thick gravy and chicken is tender.", "Garnish with ginger and green chillies."]
 },
-
 {
-name:"Kabuli Pulao",
-region:"Khyber Pakhtunkhwa",
-photo:"kabuli,pulao",
-description:"A popular rice dish enjoyed in Peshawar.",
-ingredients:["Rice","Meat","Carrots","Raisins","Onion","Whole spices"],
-method:"Cook meat with spices to prepare stock. Cook carrots and raisins separately. Combine rice with meat stock."
+ name: "Kabuli Pulao",
+ region: "KPK",
+ description: "A rice dish widely enjoyed in Peshawar and across the region.",
+ photo: "Kabuli Pulao rice carrots raisins",
+ emoji: "🍚",
+ ingredients: ["Rice", "Meat", "Carrots", "Raisins", "Onions", "Whole spices"],
+ method: ["Cook meat with onions and whole spices.", "Prepare a broth from the cooked meat.", "Cook rice in the broth.", "Prepare sweet carrots and raisins separately.", "Layer the rice with meat, carrots and raisins."]
 },
-
 {
-name:"Balochi Sajji",
-region:"Balochistan",
-photo:"roasted,chicken,sajji",
-description:"A traditional roasted meat speciality of Balochistan.",
-ingredients:["Whole chicken","Salt","Lemon juice","Black pepper"],
-method:"Marinate chicken with salt, lemon juice and black pepper. Roast until completely cooked."
+ name: "Balochi Sajji",
+ region: "Balochistan",
+ description: "A well-known Balochi speciality traditionally prepared with roasted meat.",
+ photo: "Balochi Sajji roasted chicken",
+ emoji: "🍗",
+ ingredients: ["Whole chicken", "Salt", "Lemon", "Ginger garlic", "Black pepper", "Spices"],
+ method: ["Clean and prepare the chicken.", "Season with salt, lemon and spices.", "Allow the flavours to develop.", "Roast until fully cooked.", "Serve with rice or naan."]
 },
-
 {
-name:"Kaak",
-region:"Balochistan",
-photo:"traditional,bread",
-description:"A traditional hard bread from Balochistan.",
-ingredients:["Wheat flour","Water","Salt","Yeast"],
-method:"Prepare dough with flour, yeast, salt and water. Shape the dough and bake until firm and properly cooked."
+ name: "Kaak",
+ region: "Balochistan",
+ description: "A traditional hard bread associated with Balochi food culture.",
+ photo: "Balochi Kaak bread",
+ emoji: "🥖",
+ ingredients: ["Wheat flour", "Water", "Salt", "Yeast", "A little oil"],
+ method: ["Mix flour, yeast and salt.", "Add water and knead into dough.", "Allow the dough to rest.", "Shape into bread.", "Bake until cooked."]
 },
-
 {
-name:"Kashmiri Rogan Josh",
-region:"Kashmir",
-photo:"rogan,josh,mutton",
-description:"An aromatic traditional Kashmiri meat curry.",
-ingredients:["Mutton","Yogurt","Onion","Ginger","Garlic","Whole spices"],
-method:"Cook meat with spices and yogurt. Add water and simmer until the meat becomes tender."
+ name: "Kashmiri Rogan Josh",
+ region: "Kashmir",
+ description: "A fragrant Kashmiri-style meat curry with rich spices.",
+ photo: "Kashmiri Rogan Josh",
+ emoji: "🥘",
+ ingredients: ["Mutton", "Yogurt", "Onions", "Ginger", "Fennel powder", "Kashmiri chilli", "Whole spices"],
+ method: ["Heat oil and add whole spices.", "Add meat and cook until lightly browned.", "Add yogurt and ground spices.", "Add water and cook until meat is tender.", "Serve hot with rice."]
 },
-
 {
-name:"Kashmiri Chai",
-region:"Kashmir",
-photo:"kashmiri,pink,tea",
-description:"A traditional pink tea enjoyed during winter.",
-ingredients:["Green tea leaves","Milk","Water","Salt","Baking soda","Cardamom"],
-method:"Boil tea leaves with water and a small pinch of baking soda. Strain and combine with milk, salt and cardamom."
+ name: "Kashmiri Chai",
+ region: "Kashmir",
+ description: "A traditional pink tea known for its distinctive colour and taste.",
+ photo: "Kashmiri pink chai noon tea",
+ emoji: "☕",
+ ingredients: ["Kashmiri tea leaves", "Water", "Milk", "Salt", "Cardamom", "Baking soda"],
+ method: ["Boil tea leaves with water and a small amount of baking soda.", "Simmer until the tea develops a deep colour.", "Add cold water and mix.", "Strain and add milk.", "Add salt or sugar according to preference."]
 },
-
 {
-name:"Chapshuro",
-region:"Gilgit-Baltistan",
-photo:"meat,stuffed,flatbread",
-description:"A traditional stuffed bread from northern Pakistan.",
-ingredients:["Wheat flour","Minced meat","Onion","Tomatoes","Green chillies","Spices"],
-method:"Prepare dough and roll into rounds. Fill with seasoned minced meat and vegetables. Seal and cook until golden and fully done."
+ name: "Chapshuro",
+ region: "Gilgit-Baltistan",
+ description: "A traditional stuffed meat bread from the mountain region.",
+ photo: "Chapshuro Gilgit Baltistan meat pie",
+ emoji: "🥟",
+ ingredients: ["Wheat flour", "Minced meat", "Onions", "Tomatoes", "Green chillies", "Salt", "Spices"],
+ method: ["Prepare a soft dough with flour and water.", "Mix minced meat with chopped vegetables and spices.", "Roll the dough into flat rounds.", "Spread filling and cover with another layer.", "Seal the edges and cook until golden and fully done."]
 }
-
 ];
 
-/* DISPLAY RECIPES */
+const grid = document.getElementById("recipeGrid");
 
-function displayRecipes(list) {
+function makeCard(recipe, index) {
+  return `
+    <article class="recipe-card">
+      <div class="image-area" id="image-${index}">
+        <div class="photo-placeholder">
+          <span>${recipe.emoji}</span>
+          <small>${recipe.name}</small>
+        </div>
+      </div>
 
-    const container =
-    document.getElementById("recipeList");
-
-    container.innerHTML = "";
-
-    if(list.length === 0) {
-        container.innerHTML =
-        "<p>No recipes found.</p>";
-        return;
-    }
-
-    list.forEach(recipe => {
-
-        const card = document.createElement("div");
-        card.className = "recipe-card";
-
-        const imageURL =
-        "https://loremflickr.com/600/400/" +
-        recipe.photo;
-
-        card.innerHTML = `
-        <img
-        src="${imageURL}"
-        alt="${recipe.name}"
-        class="food-image"
-        loading="lazy"
-        onerror="this.style.display='none'">
-
-        <div class="card-content">
-
-        <span class="region-name">
-        ${recipe.region}
-        </span>
-
+      <div class="card-content">
+        <span class="region">${recipe.region}</span>
         <h3>${recipe.name}</h3>
-
         <p>${recipe.description}</p>
 
-        <button onclick="toggleDetails(this)">
-        View Recipe
+        <button class="recipe-btn" onclick="toggleRecipe(${index})">
+          View Recipe +
         </button>
 
-        <div class="details">
+        <div class="details" id="details-${index}">
+          <h4>Ingredients</h4>
+          <ul>
+            ${recipe.ingredients.map(item => `<li>${item}</li>`).join("")}
+          </ul>
 
-        <h4>Ingredients</h4>
-
-        <ul>
-        ${recipe.ingredients.map(item =>
-        `<li>${item}</li>`).join("")}
-        </ul>
-
-        <h4>Cooking Method</h4>
-
-        <p>${recipe.method}</p>
-
+          <h4>Cooking Method</h4>
+          <ol>
+            ${recipe.method.map(step => `<li>${step}</li>`).join("")}
+          </ol>
         </div>
-        </div>
-        `;
+      </div>
+    </article>
+  `;
+}
 
-        container.appendChild(card);
+function showRecipes(list) {
+  if (list.length === 0) {
+    grid.innerHTML = `<div class="no-results">No recipes found. Try another search.</div>`;
+    return;
+  }
 
+  grid.innerHTML = list.map(item =>
+    makeCard(item.recipe, item.index)
+  ).join("");
+}
+
+function toggleRecipe(index) {
+  const details = document.getElementById("details-" + index);
+  const button = details.previousElementSibling;
+
+  if (details.style.display === "block") {
+    details.style.display = "none";
+    button.textContent = "View Recipe +";
+  } else {
+    details.style.display = "block";
+    button.textContent = "Hide Recipe −";
+  }
+}
+
+/* SEARCH AND REGION FILTER */
+let selectedRegion = "All";
+
+function filterRecipes() {
+  const search = document.getElementById("searchInput").value.toLowerCase();
+
+  const filtered = recipes
+    .map((recipe, index) => ({ recipe, index }))
+    .filter(item => {
+      const matchesRegion =
+        selectedRegion === "All" || item.recipe.region === selectedRegion;
+
+      const matchesSearch =
+        item.recipe.name.toLowerCase().includes(search) ||
+        item.recipe.region.toLowerCase().includes(search) ||
+        item.recipe.description.toLowerCase().includes(search);
+
+      return matchesRegion && matchesSearch;
     });
+
+  showRecipes(filtered);
 }
 
-/* RECIPE DETAILS */
+document.getElementById("searchInput").addEventListener("input", filterRecipes);
 
-function toggleDetails(button) {
-
-    const details =
-    button.nextElementSibling;
-
-    if(details.style.display === "block") {
-
-        details.style.display = "none";
-        button.textContent = "View Recipe";
-
-    } else {
-
-        details.style.display = "block";
-        button.textContent = "Hide Recipe";
-
-    }
-}
-
-/* SEARCH */
-
-function searchRecipes() {
-
-    const value =
-    document.getElementById("search")
-    .value.toLowerCase();
-
-    const filtered = recipes.filter(recipe =>
-        recipe.name.toLowerCase().includes(value) ||
-        recipe.region.toLowerCase().includes(value)
+document.querySelectorAll(".filter-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(btn =>
+      btn.classList.remove("active")
     );
 
-    displayRecipes(filtered);
-}
-
-/* REGION FILTER */
-
-function filterRegion(region, button) {
-
-    document.querySelectorAll(".region-btn")
-    .forEach(btn => btn.classList.remove("active"));
-
     button.classList.add("active");
+    selectedRegion = button.dataset.region;
+    filterRecipes();
+  });
+});
 
-    document.getElementById("search").value = "";
+/* LOAD FOOD PHOTOS FROM WIKIMEDIA COMMONS */
+async function loadFoodPhoto(recipe, index) {
+  const imageArea = document.getElementById("image-" + index);
+  if (!imageArea) return;
 
-    if(region === "All") {
-        displayRecipes(recipes);
-    } else {
-        displayRecipes(
-            recipes.filter(recipe =>
-            recipe.region === region)
-        );
-    }
+  const query = encodeURIComponent("filetype:bitmap " + recipe.photo);
+
+  const apiURL =
+    "https://commons.wikimedia.org/w/api.php" +
+    "?action=query&generator=search" +
+    "&gsrsearch=" + query +
+    "&gsrnamespace=6&gsrlimit=8" +
+    "&prop=imageinfo&iiprop=url&iiurlwidth=700" +
+    "&format=json&origin=*";
+
+  try {
+    const response = await fetch(apiURL);
+    if (!response.ok) throw new Error("Image search failed");
+
+    const data = await response.json();
+    const pages = data.query && data.query.pages
+      ? Object.values(data.query.pages)
+      : [];
+
+    const match = pages.find(page =>
+      page.imageinfo &&
+      page.imageinfo[0] &&
+      page.imageinfo[0].thumburl
+    );
+
+    if (!match) return;
+
+    const image = document.createElement("img");
+    image.className = "food-photo";
+    image.alt = recipe.name;
+    image.loading = "lazy";
+    image.src = match.imageinfo[0].thumburl;
+
+    image.onerror = () => {
+      image.remove();
+    };
+
+    imageArea.innerHTML = "";
+    imageArea.appendChild(image);
+
+  } catch (error) {
+    console.log("Could not load photo for:", recipe.name);
+  }
 }
 
-/* INITIAL DISPLAY */
+/* SHOW ALL 15 RECIPES */
+showRecipes(recipes);
 
-displayRecipes(recipes);
-
+/* LOAD EACH RECIPE PHOTO */
+recipes.forEach((recipe, index) => {
+  loadFoodPhoto(recipe, index);
+});
 </script>
 
 </body>
